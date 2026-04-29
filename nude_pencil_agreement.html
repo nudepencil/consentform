@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nude Pencil — NSFW Commission Agreement</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #faf9f7; color: #1a1a1a; min-height: 100vh; padding: 2rem 1rem; }
+  .page { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #ddd; padding: 3rem 3.5rem; }
+  @media (max-width: 600px) { .page { padding: 1.5rem 1.25rem; } }
+  .header { text-align: center; padding-bottom: 1.5rem; margin-bottom: 2rem; border-bottom: 2px solid #1a1a1a; }
+  .header h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .header p { font-size: 13px; color: #666; font-family: Arial, sans-serif; }
+  .doc-id { font-size: 11px; color: #999; font-family: Arial, sans-serif; text-align: right; margin-bottom: 1.5rem; }
+  .section { margin-bottom: 2rem; }
+  .section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #666; font-family: Arial, sans-serif; margin-bottom: 0.75rem; padding-bottom: 4px; border-bottom: 1px solid #e0e0e0; }
+  .artist-box { background: #f7f7f5; border-left: 3px solid #1a1a1a; padding: 12px 16px; font-size: 14px; line-height: 1.8; font-family: Arial, sans-serif; }
+  .artist-box strong { font-weight: 600; }
+  .field-group { display: grid; gap: 12px; margin-bottom: 12px; }
+  .field-group.two-col { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 480px) { .field-group.two-col { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #888; font-family: Arial, sans-serif; }
+  .field input, .field textarea { border: 1px solid #ccc; border-radius: 4px; padding: 9px 12px; font-size: 14px; font-family: Arial, sans-serif; background: #fff; color: #1a1a1a; outline: none; transition: border-color 0.15s; }
+  .field input:focus, .field textarea:focus { border-color: #1a1a1a; }
+  .field textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+  .checkbox-row { display: flex; align-items: flex-start; gap: 10px; padding: 12px; background: #f7f7f5; border-radius: 4px; }
+  .checkbox-row input[type=checkbox] { margin-top: 3px; flex-shrink: 0; width: 15px; height: 15px; cursor: pointer; }
+  .checkbox-row span { font-size: 13px; font-family: Arial, sans-serif; line-height: 1.6; }
+  .clauses { display: flex; flex-direction: column; gap: 10px; }
+  .clause { display: flex; gap: 12px; font-size: 13px; font-family: Arial, sans-serif; line-height: 1.7; color: #333; }
+  .clause-num { flex-shrink: 0; font-weight: 700; color: #999; min-width: 18px; }
+  .limits-list { display: flex; flex-direction: column; gap: 8px; }
+  .limit-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; font-family: Arial, sans-serif; line-height: 1.5; color: #333; }
+  .limit-dot { width: 6px; height: 6px; min-width: 6px; background: #c0392b; border-radius: 50%; margin-top: 6px; }
+  .notice-box { background: #f7f7f5; border-left: 3px solid #ccc; padding: 14px 16px; font-size: 13px; font-family: Arial, sans-serif; line-height: 1.8; color: #333; }
+  .ref-box { background: #f7f7f5; border: 1px solid #ddd; border-radius: 4px; padding: 12px 14px; font-size: 13px; font-family: Arial, sans-serif; line-height: 1.7; color: #333; }
+  .ref-box .ref-tag { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #999; margin-bottom: 6px; }
+  .toggle-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-family: Arial, sans-serif; font-size: 13px; color: #555; cursor: pointer; }
+  .toggle-row input { width: 15px; height: 15px; cursor: pointer; flex-shrink: 0; }
+  .opt-note { font-size: 11px; color: #aaa; font-family: Arial, sans-serif; margin-top: 5px; }
+  .sig-area { border: 1px solid #ccc; border-radius: 4px; overflow: hidden; margin-top: 10px; }
+  .sig-header { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #e0e0e0; background: #fafafa; }
+  .sig-header span { font-size: 12px; color: #888; font-family: Arial, sans-serif; }
+  .sig-header button { font-size: 11px; color: #666; background: #fff; border: 1px solid #ccc; padding: 3px 10px; border-radius: 3px; cursor: pointer; font-family: Arial, sans-serif; }
+  .sig-header button:hover { background: #f0f0f0; }
+  canvas#sig { display: block; width: 100%; height: 160px; cursor: crosshair; background: #fff; touch-action: none; }
+  .submit-btn { width: 100%; padding: 14px; background: #1a1a1a; color: #fff; border: none; border-radius: 4px; font-size: 15px; font-family: Arial, sans-serif; font-weight: 600; cursor: pointer; margin-top: 0.75rem; letter-spacing: 0.02em; transition: background 0.15s; }
+  .submit-btn:hover { background: #333; }
+  .submit-btn:disabled { background: #999; cursor: not-allowed; }
+  .status-msg { font-size: 13px; color: #888; font-family: Arial, sans-serif; text-align: center; margin-top: 10px; min-height: 20px; }
+  .progress-bar-wrap { width: 100%; height: 4px; background: #eee; border-radius: 2px; margin-top: 10px; display: none; }
+  .progress-bar { height: 4px; background: #1a1a1a; border-radius: 2px; transition: width 0.5s; width: 0%; }
+  .success-page { display: none; text-align: center; padding: 3rem 1.5rem; }
+  .success-icon { font-size: 48px; margin-bottom: 1rem; }
+  .success-page h2 { font-size: 22px; margin-bottom: 12px; }
+  .success-page p { font-size: 14px; font-family: Arial, sans-serif; color: #555; line-height: 1.7; max-width: 440px; margin: 0 auto; }
+  .success-page .doc-ref { margin-top: 16px; font-size: 12px; color: #aaa; font-family: Arial, sans-serif; }
+  .dl-btn { display: inline-block; margin-top: 20px; padding: 12px 24px; background: #1a1a1a; color: #fff; text-decoration: none; border-radius: 4px; font-size: 14px; font-family: Arial, sans-serif; font-weight: 600; cursor: pointer; border: none; }
+  .dl-btn:hover { background: #333; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="doc-id" id="docId"></div>
+  <div class="header">
+    <h1>Nude Pencil — NSFW Commission Agreement</h1>
+    <p>Adult content commission contract &nbsp;·&nbsp; Please read carefully before signing</p>
+  </div>
+
+  <div id="formArea">
+    <div class="section">
+      <div class="section-title">Artist information</div>
+      <div class="artist-box">
+        <strong>Artist:</strong> Nude Pencil<br>
+        <strong>Email:</strong> denu1703@gmail.com<br>
+        <strong>Reddit:</strong> u/Nudepencil &nbsp;·&nbsp; <strong>Twitter/X:</strong> @pencilnude
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Client information</div>
+      <div class="field-group">
+        <div class="field"><label>Full name *</label><input type="text" id="clientName" placeholder="Your full legal name" /></div>
+      </div>
+      <div class="field-group two-col">
+        <div class="field"><label>Date of birth *</label><input type="date" id="clientDob" onchange="calcAge()" /></div>
+        <div class="field"><label>Age (auto-calculated)</label><input type="number" id="clientAge" placeholder="Fill date of birth first" readonly style="background:#f7f7f5;color:#555;cursor:default;" /></div>
+      </div>
+      <div class="field-group two-col">
+        <div class="field"><label>Email address *</label><input type="email" id="clientEmail" placeholder="your@email.com" /></div>
+        <div class="field"><label>Social media username</label><input type="text" id="clientSocial" placeholder="@username (Reddit / Twitter / IG)" /></div>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="ageCheck" />
+        <span>I confirm I am <strong>18 years of age or older</strong>. I understand that providing false age information is my sole legal responsibility.</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Commission details</div>
+      <label class="toggle-row">
+        <input type="checkbox" id="descToggle" onchange="toggleDesc()" />
+        I want to describe my commission now
+      </label>
+      <div id="descArea" style="display:none;">
+        <div class="field">
+          <textarea id="commDesc" placeholder="Describe what you are requesting (pose, character, details, etc.)"></textarea>
+          <span class="opt-note">This can also be discussed with the artist directly after signing.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Reference ownership declaration</div>
+      <div class="ref-box">
+        <span class="ref-tag">Client declares:</span>
+        I confirm that all references and characters submitted for this commission belong to me or are original characters I own. No real third-party individuals are depicted without their explicit consent. I take full responsibility for any references provided.
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Explicit consent</div>
+      <div class="clauses">
+        <div class="clause"><span class="clause-num">1.</span><span>I am 18 years of age or older and voluntarily request adult/NSFW artwork, including nudity and sexual content.</span></div>
+        <div class="clause"><span class="clause-num">2.</span><span>I understand this commission may depict me or my original characters in nude and/or sexually explicit poses. All content is created with my full, informed consent.</span></div>
+        <div class="clause"><span class="clause-num">3.</span><span>I acknowledge the Artist reserves the right to request age verification at any time. Failure to provide it may result in cancellation with no refund of any deposit paid.</span></div>
+        <div class="clause"><span class="clause-num">4.</span><span>I have read and understood all terms in this agreement, including artist limits, rights, and liability clauses.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Artist limits — strictly not accepted</div>
+      <div class="limits-list">
+        <div class="limit-item"><div class="limit-dot"></div>Underage characters (any depiction of minors in sexual or suggestive context)</div>
+        <div class="limit-item"><div class="limit-dot"></div>Gore or extreme violence</div>
+        <div class="limit-item"><div class="limit-dot"></div>Scat or other extreme fetish content</div>
+        <div class="limit-item"><div class="limit-dot"></div>Illegal content or content that violates platform terms of service</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Rights & terms</div>
+      <div class="clauses">
+        <div class="clause"><span class="clause-num">·</span><span>The Artist retains full copyright of the finished artwork.</span></div>
+        <div class="clause"><span class="clause-num">·</span><span>The Client receives personal, non-commercial use rights only. Resale, commercial use, or use in AI training datasets is strictly prohibited.</span></div>
+        <div class="clause"><span class="clause-num">·</span><span>The Artist may display the finished work in their portfolio and social media unless the Client requests a private commission at time of order.</span></div>
+        <div class="clause"><span class="clause-num">·</span><span>Client personal information will never be shared publicly by the Artist.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Liability & responsibility</div>
+      <div class="notice-box">
+        I understand this is adult/NSFW content created for personal use. The Artist is not responsible for any legal, social, or personal consequences arising from the client's possession or sharing of this artwork. As a consenting adult, I agree to use this artwork responsibly and in accordance with applicable laws in my jurisdiction.
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Signature & date</div>
+      <div class="field-group two-col">
+        <div class="field"><label>Date *</label><input type="date" id="signDate" /></div>
+        <div class="field"><label>Country / jurisdiction (optional)</label><input type="text" id="signLocation" placeholder="e.g. United States" /></div>
+      </div>
+      <div class="sig-area">
+        <div class="sig-header">
+          <span>Draw your signature below</span>
+          <button onclick="clearSig()">Clear</button>
+        </div>
+        <canvas id="sig"></canvas>
+      </div>
+    </div>
+
+    <button class="submit-btn" id="submitBtn" onclick="submitForm()">Sign & Submit Agreement</button>
+    <div class="progress-bar-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+    <p class="status-msg" id="statusMsg"></p>
+  </div>
+
+  <div class="success-page" id="successPage">
+    <div class="success-icon">✓</div>
+    <h2>Agreement Submitted</h2>
+    <p id="successMsg"></p>
+    <div id="dlArea"></div>
+    <div class="doc-ref" style="margin-top:16px;">Document ID: <strong id="successDocId"></strong></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// ── CONFIG ───────────────────────────────────────────────
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyFcXrxnEg6mdHwt-PyhAkmXmaIluO3EoVcochp8XgS9GaKw0qm5obzh3_WoapbUD2_w/exec';
+const ARTIST_EMAIL    = 'denu1703@gmail.com';
+// ────────────────────────────────────────────────────────
+
+const REF_TEXT = 'I confirm that all references and characters submitted for this commission belong to me or are original characters I own. No real third-party individuals are depicted without their explicit consent. I take full responsibility for any references provided.';
+
+// ── CANVAS ───────────────────────────────────────────────
+const canvas = document.getElementById('sig');
+const ctx = canvas.getContext('2d');
+let drawing = false, hasSig = false;
+function setupCtx() { ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; }
+function resizeCanvas() {
+  const rect = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
+  ctx.scale(dpr, dpr); setupCtx();
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+function getPos(e) { const r = canvas.getBoundingClientRect(), s = e.touches ? e.touches[0] : e; return { x: s.clientX - r.left, y: s.clientY - r.top }; }
+canvas.addEventListener('mousedown', e => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+canvas.addEventListener('mousemove', e => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); hasSig = true; });
+canvas.addEventListener('mouseup', () => drawing = false);
+canvas.addEventListener('mouseleave', () => drawing = false);
+canvas.addEventListener('touchstart', e => { e.preventDefault(); drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+canvas.addEventListener('touchmove', e => { e.preventDefault(); if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); hasSig = true; }, { passive: false });
+canvas.addEventListener('touchend', () => drawing = false);
+function clearSig() { resizeCanvas(); hasSig = false; }
+
+// ── HELPERS ───────────────────────────────────────────────
+function calcAge() {
+  const dob = document.getElementById('clientDob').value;
+  if (!dob) return;
+  const today = new Date(), birth = new Date(dob);
+  let age = today.getFullYear() - birth.getFullYear();
+  const m = today.getMonth() - birth.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+  document.getElementById('clientAge').value = age;
+}
+function toggleDesc() {
+  const on = document.getElementById('descToggle').checked;
+  document.getElementById('descArea').style.display = on ? 'block' : 'none';
+  if (!on) document.getElementById('commDesc').value = '';
+}
+function setProgress(pct, text) {
+  document.getElementById('progressWrap').style.display = 'block';
+  document.getElementById('progressBar').style.width = pct + '%';
+  if (text) document.getElementById('statusMsg').textContent = text;
+}
+
+const docId = 'NP-' + Date.now().toString(36).toUpperCase();
+document.getElementById('docId').textContent = 'Document ID: ' + docId;
+document.getElementById('signDate').value = new Date().toISOString().split('T')[0];
+
+// ── GENERATE PDF (browser copy for instant download) ─────
+function generatePDF(d) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  const W = 210, M = 20, cw = W - M * 2;
+  let y = 20;
+
+  function chk(n = 10) { if (y + n > 270) { doc.addPage(); y = 20; } }
+  function rule(w = 0.3, c = [180,180,180]) { doc.setLineWidth(w); doc.setDrawColor(...c); doc.line(M, y, W-M, y); y += 5; }
+  function sec(t) {
+    chk(12); doc.setFont('helvetica','bold'); doc.setFontSize(8); doc.setTextColor(120,120,120);
+    doc.text(t.toUpperCase(), M, y); y += 3; rule(0.2); doc.setTextColor(30,30,30);
+  }
+  function txt(t, sz=10, col=[50,50,50]) {
+    doc.setFont('helvetica','normal'); doc.setFontSize(sz); doc.setTextColor(...col);
+    doc.splitTextToSize(t, cw).forEach(l => { chk(6); doc.text(l, M, y); y += 5.5; }); y += 1;
+  }
+  function kv(k, v) {
+    chk(7); doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(80,80,80);
+    doc.text(k+':', M, y); doc.setFont('helvetica','normal'); doc.setTextColor(30,30,30);
+    doc.text(String(v), M+38, y); y += 6;
+  }
+
+  // Header
+  doc.setFont('helvetica','bold'); doc.setFontSize(16); doc.setTextColor(20,20,20);
+  doc.text('NUDE PENCIL', W/2, y, {align:'center'}); y += 7;
+  doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(100,100,100);
+  doc.text('NSFW Commission Agreement', W/2, y, {align:'center'}); y += 5;
+  doc.text('Adult content commission contract · Please read carefully', W/2, y, {align:'center'}); y += 3;
+  doc.setLineWidth(0.6); doc.setDrawColor(20,20,20); doc.line(M, y, W-M, y); y += 8;
+  doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(160,160,160);
+  doc.text('Document ID: '+d.doc_id+'   |   Submitted: '+d.timestamp, W-M, y, {align:'right'}); y += 8;
+
+  sec('Artist Information');
+  kv('Artist','Nude Pencil'); kv('Email','denu1703@gmail.com');
+  kv('Reddit','u/Nudepencil'); kv('Twitter/X','@pencilnude'); y += 2;
+
+  sec('Client Information');
+  kv('Full Name', d.name); kv('Age', d.age+' years old');
+  kv('Date of Birth', d.dob); kv('Email', d.email); kv('Social Media', d.social); y += 2;
+  txt('✓  Client confirmed they are 18 years of age or older and accepts full legal responsibility for any false declaration.', 9, [80,80,80]); y += 2;
+
+  sec('Commission Details');
+  txt(d.desc); y += 2;
+
+  sec('Reference Ownership Declaration');
+  txt(REF_TEXT); y += 2;
+
+  sec('Explicit Consent');
+  ['1.  Client is 18 years of age or older and voluntarily requests adult/NSFW artwork, including nudity and sexual content.',
+   '2.  Client understands this commission may depict them or their original characters in nude and/or sexually explicit poses. All content is created with full, informed consent.',
+   '3.  Client acknowledges the Artist reserves the right to request age verification at any time. Failure to provide it may result in cancellation with no refund of any deposit paid.',
+   '4.  Client has read and understood all terms in this agreement, including artist limits, rights, and liability clauses.'
+  ].forEach(c => txt(c)); y += 2;
+
+  sec('Artist Limits — Strictly Not Accepted');
+  ['Underage characters (any depiction of minors in sexual or suggestive context)',
+   'Gore or extreme violence','Scat or other extreme fetish content',
+   'Illegal content or content that violates platform terms of service'
+  ].forEach(l => txt('•  '+l)); y += 2;
+
+  sec('Rights & Terms');
+  ['The Artist retains full copyright of the finished artwork.',
+   'The Client receives personal, non-commercial use rights only. Resale, commercial use, or use in AI training datasets is strictly prohibited.',
+   'The Artist may display the finished work in their portfolio and social media unless the Client requests a private commission at time of order.',
+   'Client personal information will never be shared publicly by the Artist.'
+  ].forEach(r => txt('·  '+r)); y += 2;
+
+  sec('Liability & Responsibility');
+  txt('Client understands this is adult/NSFW content created for personal use. The Artist is not responsible for any legal, social, or personal consequences arising from the possession or sharing of this artwork. As a consenting adult, the client agrees to use this artwork responsibly and in accordance with applicable laws in their jurisdiction.'); y += 2;
+
+  sec('Signature');
+  kv('Signed by', d.name); kv('Date', d.date); kv('Jurisdiction', d.location); y += 4;
+
+  chk(45);
+  doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(120,120,120);
+  doc.text('Digital Signature:', M, y); y += 4;
+  doc.setDrawColor(200,200,200); doc.setLineWidth(0.3); doc.rect(M, y, cw, 35);
+  try { doc.addImage(d.sigData, 'JPEG', M+2, y+2, cw-4, 31); }
+  catch(e) { doc.text('(signature on file)', M+5, y+18); }
+  y += 40;
+
+  chk(10); rule(0.3);
+  doc.setFont('helvetica','italic'); doc.setFontSize(8); doc.setTextColor(160,160,160);
+  doc.text('Automatically generated signed agreement copy. Document ID: '+d.doc_id, W/2, y, {align:'center'});
+
+  return doc;
+}
+
+// ── SUBMIT ────────────────────────────────────────────────
+async function submitForm() {
+  const v = id => document.getElementById(id).value.trim();
+  const name     = v('clientName');
+  const age      = v('clientAge');
+  const dob      = v('clientDob');
+  const email    = v('clientEmail');
+  const social   = v('clientSocial') || '-';
+  const descOn   = document.getElementById('descToggle').checked;
+  const desc     = descOn ? v('commDesc') : '';
+  const date     = v('signDate');
+  const location = v('signLocation') || '-';
+  const ageCheck = document.getElementById('ageCheck').checked;
+
+  if (!name)                          { alert('Please enter your full name.'); return; }
+  if (!dob)                           { alert('Please enter your date of birth.'); return; }
+  if (!age || parseInt(age) < 18)     { alert('You must be 18 or older to sign.'); return; }
+  if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
+  if (!ageCheck)                      { alert('Please confirm you are 18 years of age or older.'); return; }
+  if (descOn && !desc)                { alert('Please describe your commission, or uncheck the option.'); return; }
+  if (!hasSig)                        { alert('Please provide your signature.'); return; }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = 'Submitting…';
+  setProgress(10, 'Preparing your agreement…');
+
+  const ts       = new Date().toLocaleString('en-GB', { timeZone: 'Asia/Makassar' });
+  const descFinal = desc || '(To be discussed with artist directly)';
+
+  // Flatten canvas onto white background before JPEG export (prevents black bg)
+  const flatCanvas = document.createElement('canvas');
+  flatCanvas.width  = canvas.width;
+  flatCanvas.height = canvas.height;
+  const flatCtx = flatCanvas.getContext('2d');
+  flatCtx.fillStyle = '#ffffff';
+  flatCtx.fillRect(0, 0, flatCanvas.width, flatCanvas.height);
+  flatCtx.drawImage(canvas, 0, 0);
+  const sigData   = flatCanvas.toDataURL('image/jpeg', 0.5);
+  const sigBase64 = sigData.split(',')[1];
+
+  setProgress(30, 'Generating your PDF…');
+
+  // Generate browser PDF for instant download
+  let pdfBlob = null;
+  try {
+    const pdf = generatePDF({ doc_id:docId, name, age, dob, email, social, desc:descFinal, date, location, sigData:sigData, timestamp:ts });
+    pdfBlob = pdf.output('blob');
+  } catch(e) { console.error('PDF:', e); }
+
+  setProgress(55, 'Sending to server…');
+
+  // Send to Apps Script — only text + compressed sig (no full PDF base64)
+  let serverOk = false;
+  try {
+    const resp = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({
+        doc_id:          docId,
+        client_name:     name,
+        client_age:      age,
+        client_dob:      dob,
+        client_email:    email,
+        client_social:   social,
+        commission_desc: descFinal,
+        sign_date:       date,
+        sign_location:   location,
+        timestamp:       ts,
+        sig_base64:      sigBase64   // compressed JPEG signature only (~10-30KB)
+      })
+    });
+    const result = await resp.json();
+    serverOk = result.status === 'ok';
+  } catch(e) { console.warn('Server:', e); }
+
+  setProgress(100, 'Done!');
+
+  setTimeout(() => {
+    document.getElementById('formArea').style.display    = 'none';
+    document.getElementById('successPage').style.display = 'block';
+    document.getElementById('successMsg').textContent =
+      serverOk
+        ? `Agreement signed by ${name} (age ${age}). A confirmation email has been sent to ${email} and to the Artist. Download your PDF copy below.`
+        : `Agreement recorded. Please download your PDF copy below.`;
+    document.getElementById('successDocId').textContent = docId;
+
+    // Instant PDF download button
+    if (pdfBlob) {
+      const url  = URL.createObjectURL(pdfBlob);
+      const area = document.getElementById('dlArea');
+      area.innerHTML = `<a class="dl-btn" href="${url}" download="NudePencil_Agreement_${docId}.pdf">⬇ Download Signed Agreement (PDF)</a>`;
+      // Auto-trigger download
+      const a = document.createElement('a');
+      a.href = url; a.download = 'NudePencil_Agreement_'+docId+'.pdf';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+  }, 500);
+}
+</script>
+</body>
+</html>
